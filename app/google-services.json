@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "170814218862",
+    "project_id": "snug-online-chat",
+    "storage_bucket": "snug-online-chat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:170814218862:android:e0a4e0cdcffe05f04abc7f",
+        "android_client_info": {
+          "package_name": "com.snug.onlinechat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDd-WXIjJGOvWBR-CW_uS-Wg0rPMcXhJRY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
