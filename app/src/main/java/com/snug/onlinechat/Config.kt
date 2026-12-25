@@ -6,6 +6,5 @@ package com.snug.onlinechat
  */
 object Config {
     const val STREAM_API_KEY = "strm_pk_7q58mbx7hskp"
-    // Agora App ID goes here once it is provided.
-    const val AGORA_APP_ID = ""
+    const val AGORA_APP_ID = "064cf0c254584271b1bf8c8cf7c00aa6"
 }
