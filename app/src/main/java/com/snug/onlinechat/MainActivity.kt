@@ -22,7 +22,13 @@ class MainActivity : ComponentActivity() {
 private fun AppRoot(vm: PhoneAuthViewModel = viewModel()) {
     val firebaseUser = vm.currentUser
     if (vm.uiState.signedIn && firebaseUser != null) {
-        ChatApp(firebaseUser)
+        ChatApp(
+            firebaseUser = firebaseUser,
+            onSignOut = {
+                ChatService.disconnect()
+                vm.signOut()
+            },
+        )
     } else {
         PhoneSignInScreen(vm)
     }

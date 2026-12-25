@@ -57,6 +57,16 @@ jobs:
             -alias androiddebugkey -storepass android -keypass android \
             | grep "SHA256:" || true
 
+      # Temporary: list Stream's built-in text keys, to find the "message deleted" string.
+      - name: List Stream text keys that mention "deleted"
+        if: always()
+        run: |
+          mkdir -p /tmp/streamres
+          for aar in $(find ~/.gradle -name 'stream-chat-android-*.aar' 2>/dev/null); do
+            unzip -o -q "$aar" 'res/values*/*.xml' -d "/tmp/streamres/$(basename "$aar" .aar)" 2>/dev/null || true
+          done
+          grep -ri "deleted" /tmp/streamres | sed 's/^/STREAM-KEY: /' | head -n 40 || true
+
       - name: Name the APK
         run: |
           VERSION="${GITHUB_REF_NAME//\//-}"

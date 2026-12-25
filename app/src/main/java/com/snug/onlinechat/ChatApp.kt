@@ -2,7 +2,9 @@ package com.snug.onlinechat
 
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,6 +15,7 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,7 +35,7 @@ import io.getstream.chat.android.compose.viewmodel.messages.ChannelViewModelFact
 
 /** The signed-in part of the app: display name, connect to Stream, chat list, one-to-one chat. */
 @Composable
-fun ChatApp(firebaseUser: FirebaseUser) {
+fun ChatApp(firebaseUser: FirebaseUser, onSignOut: () -> Unit) {
     val context = LocalContext.current
     val userId = firebaseUser.phoneNumber.orEmpty().removePrefix("+").filter(Char::isDigit)
     val prefs = remember { context.getSharedPreferences("profile", Context.MODE_PRIVATE) }
@@ -94,10 +97,24 @@ fun ChatApp(firebaseUser: FirebaseUser) {
                     }
                 },
             ) { padding ->
-                Column(modifier = Modifier.padding(padding)) {
-                    ChannelsScreen(
-                        onChannelClick = { channel -> openCid = channel.cid },
-                    )
+                Column(modifier = Modifier.padding(padding).fillMaxSize()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "Chats",
+                            style = MaterialTheme.typography.titleLarge,
+                            modifier = Modifier.weight(1f),
+                        )
+                        TextButton(onClick = onSignOut) { Text("Sign out") }
+                    }
+                    Box(modifier = Modifier.weight(1f)) {
+                        ChannelsScreen(
+                            isShowingHeader = false,
+                            onChannelClick = { channel -> openCid = channel.cid },
+                        )
+                    }
                 }
             }
         }
