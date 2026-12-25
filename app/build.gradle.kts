@@ -51,6 +51,6 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-auth-ktx")
 
-    // Stream Chat (v7 Compose UI). Pinned so builds don't shift under us.
-    implementation("io.getstream:stream-chat-android-compose:7.15.0")
+    // Stream Chat (v7 Compose UI). TODO: pin the exact version once the build confirms it.
+    implementation("io.getstream:stream-chat-android-compose:7.+")
 }
