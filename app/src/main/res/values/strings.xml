@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hide the "deleted" wording Stream shows for removed messages. -->
+    <string name="stream_compose_message_deleted"></string>
+    <string name="stream_compose_message_deleted_preview"></string>
+    <string name="stream_ui_message_list_message_deleted"></string>
+</resources>
