@@ -3,6 +3,7 @@ package com.snug.onlinechat
 import android.content.Context
 import io.getstream.chat.android.client.ChatClient
 import io.getstream.chat.android.models.User
+import io.getstream.result.Result
 
 /**
  * Wraps the Stream Chat client for the POC.
@@ -31,11 +32,12 @@ object ChatService {
         val chat = requireClient()
         val user = User(id = userId, name = name)
         chat.connectUser(user, chat.devToken(userId)).enqueue { result ->
-            if (result.isSuccess) {
-                isConnected = true
-                onResult(true, null)
-            } else {
-                onResult(false, result.error().message)
+            when (result) {
+                is Result.Success -> {
+                    isConnected = true
+                    onResult(true, null)
+                }
+                is Result.Failure -> onResult(false, result.value.message)
             }
         }
     }
@@ -51,10 +53,9 @@ object ChatService {
             memberIds = listOf(me, otherUserId),
             extraData = emptyMap(),
         ).enqueue { result ->
-            if (result.isSuccess) {
-                onResult(result.data().cid, null)
-            } else {
-                onResult(null, result.error().message)
+            when (result) {
+                is Result.Success -> onResult(result.value.cid, null)
+                is Result.Failure -> onResult(null, result.value.message)
             }
         }
     }

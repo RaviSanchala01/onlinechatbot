@@ -89,10 +89,9 @@ fun ChatApp(firebaseUser: FirebaseUser) {
         } else {
             Scaffold(
                 floatingActionButton = {
-                    ExtendedFloatingActionButton(
-                        text = { Text("New chat") },
-                        onClick = { showNewChat = true },
-                    )
+                    ExtendedFloatingActionButton(onClick = { showNewChat = true }) {
+                        Text("New chat")
+                    }
                 },
             ) { padding ->
                 Column(modifier = Modifier.padding(padding)) {
