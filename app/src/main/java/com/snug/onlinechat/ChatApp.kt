@@ -25,9 +25,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseUser
-import io.getstream.chat.android.compose.ui.channel.ChannelScreen
 import io.getstream.chat.android.compose.ui.channels.ChannelsScreen
+import io.getstream.chat.android.compose.ui.messages.ChannelScreen
 import io.getstream.chat.android.compose.ui.theme.ChatTheme
+import io.getstream.chat.android.compose.viewmodel.messages.ChannelViewModelFactory
 
 /** The signed-in part of the app: display name, connect to Stream, chat list, one-to-one chat. */
 @Composable
@@ -82,7 +83,7 @@ fun ChatApp(firebaseUser: FirebaseUser) {
     ChatTheme {
         if (cid != null) {
             ChannelScreen(
-                channelId = cid,
+                viewModelFactory = ChannelViewModelFactory(context = context, channelId = cid),
                 onBackPressed = { openCid = null },
             )
         } else {
@@ -94,10 +95,11 @@ fun ChatApp(firebaseUser: FirebaseUser) {
                     )
                 },
             ) { padding ->
-                ChannelsScreen(
-                    modifier = Modifier.padding(padding),
-                    onChannelClick = { channel -> openCid = channel.cid },
-                )
+                Column(modifier = Modifier.padding(padding)) {
+                    ChannelsScreen(
+                        onChannelClick = { channel -> openCid = channel.cid },
+                    )
+                }
             }
         }
     }

@@ -2,7 +2,7 @@ package com.snug.onlinechat
 
 import android.content.Context
 import io.getstream.chat.android.client.ChatClient
-import io.getstream.chat.android.client.models.User
+import io.getstream.chat.android.models.User
 
 /**
  * Wraps the Stream Chat client for the POC.
